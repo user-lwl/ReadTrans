@@ -141,4 +141,4 @@ POSSIBILITY OF SUCH DAMAGE.
 
 ## 6. 文章内容说明
 
-本项目仓库**不包含任何受版权保护的试题原文、参考译文或第三方受版权保护的文章内容**。软件支持用户导入自己的 `.txt` / `.md` / `.docx` / `.doc` / `.pdf` 文件；如用户在本地自行提供 `resources/builtin_articles.json`（已列入 `.gitignore`，不随仓库分发），应自行确保对该数据拥有合法使用权。
+本项目仓库**不包含任何受版权保护的文章原文、参考译文或第三方受版权保护的文章内容**。软件支持用户导入自己的 `.txt` / `.md` / `.docx` / `.doc` / `.pdf` 文件；如用户在本地自行提供 `resources/builtin_articles.json`（已列入 `.gitignore`，不随仓库分发），应自行确保对该数据拥有合法使用权。

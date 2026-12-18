@@ -4,7 +4,7 @@
 
 变体说明：
 1. clean 版：dist/ReadTrans.exe，不包含 resources/builtin_articles.json，
-   不含任何试题原文与参考译文，可用于公开分发；
+   不含任何文章原文与参考译文，可用于公开分发；
 2. personal 版：dist/ReadTrans-personal.exe，包含本地
    resources/builtin_articles.json，仅供个人本地使用，请勿对外分发。
 

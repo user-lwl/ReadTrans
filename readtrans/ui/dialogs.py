@@ -551,7 +551,7 @@ class SettingsDialog(_SafeDialog):
         banner = QLabel(
             "服务说明：查词使用内置离线词典（ECDICT 精简版，约 6.2 万词条，未收录词会给出提示）；"
             "句子与全文翻译支持离线 / 在线两种方式，默认使用本地离线翻译引擎，可在上方“翻译服务”中切换；"
-            "在线翻译通过 MyMemory 公共接口完成。软件不内置受版权保护的试题或译文内容，支持导入自己的文章。"
+            "在线翻译通过 MyMemory 公共接口完成。软件不内置受版权保护的文章或译文内容，支持导入自己的文章。"
         )
         banner.setObjectName("InfoBanner")
         banner.setWordWrap(True)
@@ -685,7 +685,7 @@ class AboutDialog(_SafeDialog):
 
         # 版权与许可概要，完整第三方声明见 THIRD_PARTY_NOTICES.md
         disclaimer = QLabel(
-            "本软件不内置任何受版权保护的试题或译文内容；如需按年份目录浏览文章，请自行准备并合法使用本地文章库数据。"
+            "本软件不内置任何受版权保护的文章或译文内容；如需按年份目录浏览文章，请自行准备并合法使用本地文章库数据。"
             "查词使用内置离线词典（ECDICT，MIT）；翻译默认由本地离线引擎完成，如选择在线翻译则需联网调用 MyMemory 公共接口。"
             "软件按 GPL-3.0 开源，第三方组件来源与许可详见“第三方许可”与 THIRD_PARTY_NOTICES.md。翻译结果仅供参考，请结合语境理解。"
         )

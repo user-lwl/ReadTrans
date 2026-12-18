@@ -46,7 +46,7 @@ datas = [
     (_ort_dir, "onnxruntime"),
     *_tokenizers_data,
 ]
-# 个人版打包时打入本地文章库；默认 clean 版不包含任何试题或参考译文内容
+# 个人版打包时打入本地文章库；默认 clean 版不包含任何文章或参考译文内容
 _builtin_articles = os.path.join(_spec_dir, "resources", "builtin_articles.json")
 if _include_builtin:
     if not os.path.isfile(_builtin_articles):
