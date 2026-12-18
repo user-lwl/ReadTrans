@@ -20,7 +20,7 @@ from typing import Any
 
 from . import __app_name__, __version__
 from .offline_translator import preload_runtime
-from .paths import ICON_RESOURCE, notices_path, resource_path
+from .paths import ICON_RESOURCE, licenses_dir, notices_path, resource_path
 
 # 在导入 PyQt5/Qt 之前预先加载 onnxruntime 等推理依赖，避免本机环境下 DLL 冲突导致崩溃
 preload_runtime()
@@ -219,7 +219,9 @@ def run_self_test(window: Any, data: Any, report_path: str | None, screenshot_pa
         ]
         ok = ok and all(checks["theme_arrow_assets"])
         checks["third_party_notices"] = notices_path().is_file()
-        ok = ok and checks["third_party_notices"]
+        # 随包附带的第三方完整许可文本目录应存在且包含 .txt 许可文件
+        checks["third_party_licenses"] = licenses_dir().is_dir() and any(licenses_dir().glob("*.txt"))
+        ok = ok and checks["third_party_notices"] and checks["third_party_licenses"]
         checks["fonts"] = {
             "ui": __import__("readtrans.ui.theme", fromlist=["UI_FONT"]).UI_FONT,
             "article": __import__("readtrans.ui.theme", fromlist=["ARTICLE_FONT"]).ARTICLE_FONT,

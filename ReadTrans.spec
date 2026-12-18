@@ -41,6 +41,8 @@ datas = [
     (os.path.join(_spec_dir, "resources", "arrow_down.svg"), "resources"),
     (os.path.join(_spec_dir, "resources", "translate"), os.path.join("resources", "translate")),
     (os.path.join(_spec_dir, "THIRD_PARTY_NOTICES.md"), "resources"),
+    # 随包附带第三方组件完整许可文本，便于按 GPL/LGPL/BSD/MIT/Apache 等许可要求分发
+    (os.path.join(_spec_dir, "licenses"), os.path.join("resources", "licenses")),
     (_ort_dir, "onnxruntime"),
     *_tokenizers_data,
 ]

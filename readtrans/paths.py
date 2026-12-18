@@ -23,6 +23,7 @@ BUILTIN_ARTICLES_RESOURCE = "builtin_articles.json"
 DICT_RESOURCE = "dict.db"
 ICON_RESOURCE = "icon.ico"
 NOTICES_RESOURCE = "THIRD_PARTY_NOTICES.md"
+LICENSES_DIR = "licenses"
 
 
 def resource_path(relative: str) -> Path:
@@ -58,6 +59,23 @@ def notices_path() -> Path:
     if base:
         return Path(base) / "resources" / NOTICES_RESOURCE
     return Path(__file__).resolve().parent.parent / NOTICES_RESOURCE
+
+
+def licenses_dir() -> Path:
+    """
+    获取第三方组件的完整许可文本目录。
+
+    源码运行时位于项目根目录的 licenses 目录；
+    PyInstaller 单文件运行时位于解压后的 resources/licenses 目录。
+
+    @return 第三方许可文本目录绝对路径
+    @author user-lwl
+    @date 2026-12-18
+    """
+    base = getattr(sys, "_MEIPASS", None)
+    if base:
+        return Path(base) / "resources" / LICENSES_DIR
+    return Path(__file__).resolve().parent.parent / LICENSES_DIR
 
 
 def user_data_dir() -> Path:

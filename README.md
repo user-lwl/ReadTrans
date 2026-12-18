@@ -139,8 +139,9 @@ read-trans/
 │  ├─ translate/               # 离线翻译模型
 │  ├─ arrow_up.svg / arrow_down.svg
 │  └─ icon.ico
+├─ licenses/                   # 第三方组件完整许可文本（随包打入 resources/licenses/）
 ├─ tests/                      # pytest 自动化测试
-└─ tools/                      # 词典/语料/图标构建脚本与打包运行时钩子
+└─ tools/                      # 词典/图标构建脚本与打包运行时钩子
 ```
 
 ## 打包发布
@@ -169,7 +170,7 @@ python -m PyInstaller --noconfirm ReadTrans.spec
 
 - `personal` 版本需要本地存在 `resources/builtin_articles.json`，否则打包会直接提示失败；`clean` 版本始终不包含该文件；
 - 打包显式排除 PyMuPDF（AGPL-3.0），PDF 解析仅使用 `pypdf`（BSD-3-Clause）；
-- `THIRD_PARTY_NOTICES.md` 会一并打入资源目录，可在“关于 → 第三方许可”中查看；
+- `THIRD_PARTY_NOTICES.md` 与 `licenses/` 目录会一并打入资源目录（`resources/THIRD_PARTY_NOTICES.md`、`resources/licenses/`），可在“关于 → 第三方许可”中查看声明；
 - `onnxruntime` 以数据目录形式随包释放，不参与 PyInstaller 的 Analysis，运行时由 `readtrans/offline_translator.py` 的 `preload_runtime()` 预先导入；
 - `tools/rthook_preload_msvcp.py` 为自定义运行时钩子，在 Qt 加载前预加载新版 `MSVCP140.dll`，避免 PyQt5 自带旧版 VC 运行库导致 onnxruntime 加载冲突；
 - 若本机 `PATH` 中存在自带旧版 `api-ms-win-crt-*.dll` 的目录（例如某些 Java 8 安装目录），打包前建议清理 `PATH`，避免 PyInstaller 收集旧运行库导致打包后的 exe 启动异常。
