@@ -1,0 +1,52 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- 打包与构建产物 ----------
+build/
+dist/
+/*.exe
+*.log
+*.manifest
+
+# ---------- 本地缓存与临时文件 ----------
+.cache/
+*.tmp
+*.temp
+*.bak
+*.corrupt
+
+# 如不打算把离线翻译模型纳入版本管理，可取消下面一行的注释
+# 注意：源码运行与打包均需要 resources/translate/ 下的模型文件
+# resources/translate/*.onnx
+
+# ---------- 版权受限内容（仅本地保留使用，不纳入版本管理） ----------
+resources/builtin_articles.json
+
+# ---------- 发布推广素材（本地使用，不纳入版本管理） ----------
+publish/
+
+# ---------- IDE / 编辑器 / 系统 ----------
+.idea/
+.vscode/
+.codebuddy/
+.DS_Store
+Thumbs.db
+desktop.ini
